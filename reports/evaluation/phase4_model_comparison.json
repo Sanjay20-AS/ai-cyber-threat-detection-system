@@ -1,0 +1,172 @@
+{
+  "supervised_models": {
+    "LogisticRegression": {
+      "training_meta": {
+        "model_type": "LogisticRegression",
+        "solver": "lbfgs",
+        "max_iter": 200,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "training_time_sec": 756.76,
+        "convergence_warnings": [
+          "lbfgs failed to converge after 200 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=200).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+        ],
+        "n_iter": [
+          200
+        ]
+      },
+      "validation": {
+        "accuracy": 0.817614,
+        "macro_precision": 0.331291,
+        "macro_recall": 0.855418,
+        "macro_f1": 0.39589,
+        "weighted_precision": 0.958197,
+        "weighted_recall": 0.817614,
+        "weighted_f1": 0.871631
+      },
+      "test": {
+        "accuracy": 0.817591,
+        "macro_precision": 0.325252,
+        "macro_recall": 0.872254,
+        "macro_f1": 0.386658,
+        "weighted_precision": 0.958026,
+        "weighted_recall": 0.817591,
+        "weighted_f1": 0.871575
+      }
+    },
+    "RandomForestClassifier": {
+      "training_meta": {
+        "model_type": "RandomForestClassifier",
+        "n_estimators": 100,
+        "max_depth": 25,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced_subsample",
+        "random_state": 42,
+        "n_jobs": -1,
+        "training_time_sec": 754.75
+      },
+      "validation": {
+        "accuracy": 0.99627,
+        "macro_precision": 0.859721,
+        "macro_recall": 0.88517,
+        "macro_f1": 0.849829,
+        "weighted_precision": 0.998476,
+        "weighted_recall": 0.99627,
+        "weighted_f1": 0.997179
+      },
+      "test": {
+        "accuracy": 0.996222,
+        "macro_precision": 0.891745,
+        "macro_recall": 0.906982,
+        "macro_f1": 0.869207,
+        "weighted_precision": 0.99841,
+        "weighted_recall": 0.996222,
+        "weighted_f1": 0.997123
+      }
+    }
+  },
+  "selected_supervised_model": "RandomForestClassifier",
+  "unsupervised_anomaly_detector": {
+    "IsolationForest": {
+      "training_meta": {
+        "model_type": "IsolationForest",
+        "strategy": "benign_only_novelty_detection",
+        "benign_label_id": 0,
+        "total_benign_train": 1591168,
+        "samples_fitted": 200000,
+        "n_estimators": 100,
+        "contamination": "auto",
+        "random_state": 42,
+        "n_jobs": -1,
+        "training_time_sec": 0.84
+      },
+      "validation_calibration": {
+        "selected_threshold": 0.031841,
+        "selected_benign_percentile": 10.0,
+        "best_val_binary_f1": 0.487543,
+        "candidates": [
+          {
+            "benign_percentile": 1.0,
+            "threshold": -0.137012,
+            "val_f1": 0.352051
+          },
+          {
+            "benign_percentile": 2.5,
+            "threshold": -0.085645,
+            "val_f1": 0.426542
+          },
+          {
+            "benign_percentile": 5.0,
+            "threshold": -0.044149,
+            "val_f1": 0.408987
+          },
+          {
+            "benign_percentile": 10.0,
+            "threshold": 0.031841,
+            "val_f1": 0.487543
+          },
+          {
+            "benign_percentile": 15.0,
+            "threshold": 0.064001,
+            "val_f1": 0.442349
+          },
+          {
+            "benign_percentile": 20.0,
+            "threshold": 0.090634,
+            "val_f1": 0.409637
+          }
+        ]
+      },
+      "validation": {
+        "threshold": 0.031841,
+        "accuracy": 0.812089,
+        "binary_precision": 0.526772,
+        "binary_recall": 0.453752,
+        "binary_f1": 0.487543,
+        "false_positive_rate": 0.100002,
+        "false_negative_rate": 0.546248,
+        "confusion_matrix": [
+          [
+            306867,
+            34097
+          ],
+          [
+            45692,
+            37955
+          ]
+        ],
+        "score_summary": {
+          "normal_mean": 0.12567,
+          "normal_std": 0.072093,
+          "anomaly_mean": 0.029315,
+          "anomaly_std": 0.130563
+        }
+      },
+      "test": {
+        "threshold": 0.031841,
+        "accuracy": 0.812118,
+        "binary_precision": 0.526892,
+        "binary_recall": 0.453238,
+        "binary_f1": 0.487298,
+        "false_positive_rate": 0.09984,
+        "false_negative_rate": 0.546762,
+        "confusion_matrix": [
+          [
+            306923,
+            34042
+          ],
+          [
+            45735,
+            37912
+          ]
+        ],
+        "score_summary": {
+          "normal_mean": 0.125811,
+          "normal_std": 0.071816,
+          "anomaly_mean": 0.029549,
+          "anomaly_std": 0.130336
+        }
+      }
+    }
+  }
+}
