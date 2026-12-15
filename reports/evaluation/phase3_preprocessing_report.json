@@ -1,0 +1,343 @@
+{
+  "total_files": 8,
+  "total_rows": 2830743,
+  "total_inf_replaced": 4376,
+  "missing_before_imputation": 5734,
+  "missing_after_imputation": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+  },
+  "feature_investigation": {
+    "total_input_features": 78,
+    "excluded_features": [
+      {
+        "feature": "Fwd Header Length.1",
+        "reason": "Duplicate header artifact of 'Fwd Header Length' in CIC-IDS2017 CSVs.",
+        "leakage_risk": false,
+        "unsuitable_for_inference": true
+      },
+      {
+        "feature": "Bwd PSH Flags",
+        "reason": "Zero-variance (constant) column with no predictive signal.",
+        "leakage_risk": false,
+        "unsuitable_for_inference": true
+      },
+      {
+        "feature": "Bwd URG Flags",
+        "reason": "Zero-variance (constant) column with no predictive signal.",
+        "leakage_risk": false,
+        "unsuitable_for_inference": true
+      },
+      {
+        "feature": "Fwd Avg Bytes/Bulk",
+        "reason": "Zero-variance (constant) column with no predictive signal.",
+        "leakage_risk": false,
+        "unsuitable_for_inference": true
+      },
+      {
+        "feature": "Fwd Avg Packets/Bulk",
+        "reason": "Zero-variance (constant) column with no predictive signal.",
+        "leakage_risk": false,
+        "unsuitable_for_inference": true
+      },
+      {
+        "feature": "Fwd Avg Bulk Rate",
+        "reason": "Zero-variance (constant) column with no predictive signal.",
+        "leakage_risk": false,
+        "unsuitable_for_inference": true
+      },
+      {
+        "feature": "Bwd Avg Bytes/Bulk",
+        "reason": "Zero-variance (constant) column with no predictive signal.",
+        "leakage_risk": false,
+        "unsuitable_for_inference": true
+      },
+      {
+        "feature": "Bwd Avg Packets/Bulk",
+        "reason": "Zero-variance (constant) column with no predictive signal.",
+        "leakage_risk": false,
+        "unsuitable_for_inference": true
+      },
+      {
+        "feature": "Bwd Avg Bulk Rate",
+        "reason": "Zero-variance (constant) column with no predictive signal.",
+        "leakage_risk": false,
+        "unsuitable_for_inference": true
+      }
+    ],
+    "retained_feature_count": 69,
+    "retained_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Total Backward Packets",
+      "Total Length of Fwd Packets",
+      "Total Length of Bwd Packets",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Mean",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Std",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Flow IAT Max",
+      "Flow IAT Min",
+      "Fwd IAT Total",
+      "Fwd IAT Mean",
+      "Fwd IAT Std",
+      "Fwd IAT Max",
+      "Fwd IAT Min",
+      "Bwd IAT Total",
+      "Bwd IAT Mean",
+      "Bwd IAT Std",
+      "Bwd IAT Max",
+      "Bwd IAT Min",
+      "Fwd PSH Flags",
+      "Fwd URG Flags",
+      "Fwd Header Length",
+      "Bwd Header Length",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Min Packet Length",
+      "Max Packet Length",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "RST Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "CWE Flag Count",
+      "ECE Flag Count",
+      "Down/Up Ratio",
+      "Average Packet Size",
+      "Avg Fwd Segment Size",
+      "Avg Bwd Segment Size",
+      "Subflow Fwd Packets",
+      "Subflow Fwd Bytes",
+      "Subflow Bwd Packets",
+      "Subflow Bwd Bytes",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "act_data_pkt_fwd",
+      "min_seg_size_forward",
+      "Active Mean",
+      "Active Std",
+      "Active Max",
+      "Active Min",
+      "Idle Mean",
+      "Idle Std",
+      "Idle Max",
+      "Idle Min"
+    ],
+    "high_correlation_pair_count": 38
+  },
+  "splits": {
+    "train": {
+      "rows": 1981520,
+      "features": 69,
+      "classes": {
+        "BENIGN": {
+          "count": 1591168,
+          "percentage": 80.3004
+        },
+        "DoS Hulk": {
+          "count": 161751,
+          "percentage": 8.163
+        },
+        "PortScan": {
+          "count": 111251,
+          "percentage": 5.6144
+        },
+        "DDoS": {
+          "count": 89619,
+          "percentage": 4.5227
+        },
+        "DoS GoldenEye": {
+          "count": 7205,
+          "percentage": 0.3636
+        },
+        "FTP-Patator": {
+          "count": 5557,
+          "percentage": 0.2804
+        },
+        "SSH-Patator": {
+          "count": 4128,
+          "percentage": 0.2083
+        },
+        "DoS slowloris": {
+          "count": 4057,
+          "percentage": 0.2047
+        },
+        "DoS Slowhttptest": {
+          "count": 3849,
+          "percentage": 0.1942
+        },
+        "Bot": {
+          "count": 1376,
+          "percentage": 0.0694
+        },
+        "Web Attack \ufffd Brute Force": {
+          "count": 1055,
+          "percentage": 0.0532
+        },
+        "Web Attack \ufffd XSS": {
+          "count": 456,
+          "percentage": 0.023
+        },
+        "Infiltration": {
+          "count": 25,
+          "percentage": 0.0013
+        },
+        "Web Attack \ufffd Sql Injection": {
+          "count": 15,
+          "percentage": 0.0008
+        },
+        "Heartbleed": {
+          "count": 8,
+          "percentage": 0.0004
+        }
+      }
+    },
+    "val": {
+      "rows": 424611,
+      "features": 69,
+      "classes": {
+        "BENIGN": {
+          "count": 340964,
+          "percentage": 80.3003
+        },
+        "DoS Hulk": {
+          "count": 34661,
+          "percentage": 8.163
+        },
+        "PortScan": {
+          "count": 23839,
+          "percentage": 5.6143
+        },
+        "DDoS": {
+          "count": 19204,
+          "percentage": 4.5227
+        },
+        "DoS GoldenEye": {
+          "count": 1544,
+          "percentage": 0.3636
+        },
+        "FTP-Patator": {
+          "count": 1190,
+          "percentage": 0.2803
+        },
+        "SSH-Patator": {
+          "count": 884,
+          "percentage": 0.2082
+        },
+        "DoS slowloris": {
+          "count": 870,
+          "percentage": 0.2049
+        },
+        "DoS Slowhttptest": {
+          "count": 825,
+          "percentage": 0.1943
+        },
+        "Bot": {
+          "count": 295,
+          "percentage": 0.0695
+        },
+        "Web Attack \ufffd Brute Force": {
+          "count": 226,
+          "percentage": 0.0532
+        },
+        "Web Attack \ufffd XSS": {
+          "count": 98,
+          "percentage": 0.0231
+        },
+        "Infiltration": {
+          "count": 6,
+          "percentage": 0.0014
+        },
+        "Web Attack \ufffd Sql Injection": {
+          "count": 3,
+          "percentage": 0.0007
+        },
+        "Heartbleed": {
+          "count": 2,
+          "percentage": 0.0005
+        }
+      }
+    },
+    "test": {
+      "rows": 424612,
+      "features": 69,
+      "classes": {
+        "BENIGN": {
+          "count": 340965,
+          "percentage": 80.3004
+        },
+        "DoS Hulk": {
+          "count": 34661,
+          "percentage": 8.163
+        },
+        "PortScan": {
+          "count": 23840,
+          "percentage": 5.6145
+        },
+        "DDoS": {
+          "count": 19204,
+          "percentage": 4.5227
+        },
+        "DoS GoldenEye": {
+          "count": 1544,
+          "percentage": 0.3636
+        },
+        "FTP-Patator": {
+          "count": 1191,
+          "percentage": 0.2805
+        },
+        "SSH-Patator": {
+          "count": 885,
+          "percentage": 0.2084
+        },
+        "DoS slowloris": {
+          "count": 869,
+          "percentage": 0.2047
+        },
+        "DoS Slowhttptest": {
+          "count": 825,
+          "percentage": 0.1943
+        },
+        "Bot": {
+          "count": 295,
+          "percentage": 0.0695
+        },
+        "Web Attack \ufffd Brute Force": {
+          "count": 226,
+          "percentage": 0.0532
+        },
+        "Web Attack \ufffd XSS": {
+          "count": 98,
+          "percentage": 0.0231
+        },
+        "Infiltration": {
+          "count": 5,
+          "percentage": 0.0012
+        },
+        "Web Attack \ufffd Sql Injection": {
+          "count": 3,
+          "percentage": 0.0007
+        },
+        "Heartbleed": {
+          "count": 1,
+          "percentage": 0.0002
+        }
+      }
+    }
+  }
+}
