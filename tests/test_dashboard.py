@@ -77,3 +77,42 @@ def test_dashboard_data_service_kpis_filtering_and_updates(tmp_path: Path) -> No
     reloaded = get_alert_by_id(db_path, r2["alert_id"])
     assert reloaded is not None
     assert reloaded["status"] == "Investigating"
+
+
+def test_open_in_incident_investigation_button(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from streamlit.testing.v1 import AppTest
+
+    db_path = tmp_path / "ui_alerts.db"
+    mgr = AlertManager(db_path=db_path)
+    created = mgr.create_alert_from_record(
+        {
+            "simulation_id": "s_ui",
+            "record_id": "1",
+            "scenario_label": "DDoS",
+            "predicted_label": "DDoS",
+            "predicted_class_confidence": 0.95,
+            "benign_probability": 0.05,
+            "risk_score": 95.0,
+        }
+    )
+    alert_id = created["alert_id"]
+
+    monkeypatch.setattr("src.database.DEFAULT_DB_PATH", db_path)
+    app_path = Path(__file__).resolve().parent.parent / "dashboard" / "app.py"
+    at = AppTest.from_file(app_path).run(timeout=30)
+    assert not at.exception
+
+    # Navigate to Alert Monitoring
+    at.radio[0].set_value("Alert Monitoring").run(timeout=30)
+    assert not at.exception
+
+    # Click "Open in Incident Investigation"
+    open_btn = [b for b in at.button if b.label == "Open in Incident Investigation"][0]
+    open_btn.click().run(timeout=30)
+
+    assert not at.exception
+    assert at.session_state["selected_alert_id"] == alert_id
+    assert at.session_state["nav_page"] == "Incident Investigation"
+    assert [h.value for h in at.header] == ["Incident Investigation"]

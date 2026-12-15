@@ -2,6 +2,13 @@
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 import streamlit as st
 
 from dashboard.components import (
@@ -113,10 +120,15 @@ elif page == "Alert Monitoring":
                 "Select Alert for Investigation",
                 df_filtered["alert_id"].tolist(),
             )
-            if st.button("Open in Incident Investigation"):
-                st.session_state["selected_alert_id"] = chosen
+            def _open_investigation(alert_id: str) -> None:
+                st.session_state["selected_alert_id"] = alert_id
                 st.session_state["nav_page"] = "Incident Investigation"
-                st.rerun()
+
+            st.button(
+                "Open in Incident Investigation",
+                on_click=_open_investigation,
+                args=(chosen,),
+            )
 
 elif page == "Threat Analytics":
     st.header("Threat Analytics")
