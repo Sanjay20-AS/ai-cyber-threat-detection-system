@@ -51,5 +51,6 @@ models/*.bin
 # Large raw and processed datasets (retain directories via .gitkeep)
 data/raw/*
 data/processed/*
+data/simulated/*.jsonl
 !data/raw/.gitkeep
 !data/processed/.gitkeep
