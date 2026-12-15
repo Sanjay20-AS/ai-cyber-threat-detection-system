@@ -52,5 +52,10 @@ models/*.bin
 data/raw/*
 data/processed/*
 data/simulated/*.jsonl
+data/alerts/*.db
+data/alerts/*.db-journal
+data/alerts/*.db-wal
+data/alerts/*.db-shm
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+!data/alerts/.gitkeep
